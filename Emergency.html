@@ -207,6 +207,54 @@
                                 </li>
                             </ul>
                         </div>
+                        <!-- Manage Route -->
+                    <li class="side-nav-item">
+                        <a data-bs-toggle="collapse" href="#sidebarRoutes" aria-expanded="false"
+                            aria-controls="sidebarRoutes" class="side-nav-link">
+                            <span class="menu-icon"><i class="ri-route-fill"></i></span>
+                            <span class="menu-text">Manage Route</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarRoutes">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="Add_Route.html" class="side-nav-link">
+                                        <span class="menu-text">Add Route</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="View_Route.html" class="side-nav-link">
+                                        <span class="menu-text">View Route</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- Manage Schedule -->
+                    <li class="side-nav-item">
+                        <a data-bs-toggle="collapse" href="#sidebarSchedules" aria-expanded="false"
+                            aria-controls="sidebarSchedules" class="side-nav-link">
+                            <span class="menu-icon"><i class="ri-calendar-2-line"></i></span>
+                            <span class="menu-text">Manage Schedule</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarSchedules">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="Add_Schedule.html" class="side-nav-link">
+                                        <span class="menu-text">Add Schedule</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="View_Schedule.html" class="side-nav-link">
+                                        <span class="menu-text">View Schedule</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
                     <li class="side-nav-item">
                         <a href="Manage_Discount.html" class="side-nav-link">
                             <span class="menu-icon"><i class="ri-discount-percent-line"></i></span>
@@ -220,7 +268,7 @@
                         </a>
                     </li>
                     </li>
-                    <!--deleted-->
+                        <!--deleted-->
                     <div class="clearfix"></div>
             </div>
         </div>
@@ -745,98 +793,132 @@
 
                             <!-- 🔹 Table for Bus Details -->
                             <div class="table-responsive">
-                                <table class="table table-hover text-nowrap mb-0">
-                                    <thead class="bg-light-subtle">
+                                <table class="table">
+                                    <thead>
                                         <tr>
-                                            <th class="fs-12 text-uppercase text-muted py-1">User ID</th>
-                                            <th class="fs-12 text-uppercase text-muted py-1">Bus ID</th>
-                                            <th class="fs-12 text-uppercase text-muted py-1">Alert Message</th>
-                                            <th class="fs-12 text-uppercase text-muted py-1">Date Time</th>
-                                            <th class="text-center py-1 fs-12 text-uppercase text-muted"
-                                                style="width: 120px;">Action</th>
+                                            <th>User Name</th>
+                                            <th>Bus Name</th>
+                                            <th>Alert Message</th>
+                                            <th>Date & Time</th>
+                                            <th>Actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="busTableBody"></tbody>
+                                    <tbody id="busTableBody">
+                                        <!-- Dynamic data goes here -->
+                                    </tbody>
                                 </table>
+                                
                             </div>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
                             <script type="module">
                                 import { db } from "./assets/js/firebase-config.js";
-                                import { getFirestore, collection, getDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
-
-                                // document.addEventListener("DOMContentLoaded", fetchBuses);
-
+                                import {
+                                    collection,
+                                    getDoc,
+                                    getDocs,
+                                    deleteDoc,
+                                    doc
+                                } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+                            
                                 document.addEventListener("DOMContentLoaded", async function () {
                                     const alertRef = collection(db, "EmergencyAlert");
                                     const tableBody = document.getElementById("busTableBody");
-
+                            
                                     try {
                                         const querySnapshot = await getDocs(alertRef);
                                         let alertData = [];
-
-                                        querySnapshot.forEach((doc) => {
-                                            const alert = doc.data();
-                                            const alertId = doc.id;
-
-                                            alertData.push({ id: alertId, ...alert });
-                                        });
-
-                                        function renderAlerts() {
-                                            tableBody.innerHTML = "";
-
-                                            if (alertData.length > 0) {
-                                                alertData.forEach((alert) => {
-                                                    tableBody.innerHTML += `
-                        <tr>
-                            <td>${alert.User_id || '—'}</td>
-                            <td>${alert.Bus_id || '—'}</td>
-                            <td>${alert.Alert_message || '—'}</td>
-                            <td>${alert.TimeDate || '—'}</td>
-                            <td class="pe-3 text-center">
-
-                                <div class="hstack gap-1 justify-content-end">
-                                    <button class="btn btn-soft-primary btn-icon btn-sm rounded-circle view-btn" data-id="${alert.id}">
-                                        <i class="ti ti-eye"></i>
-                                    </button>
-                                    
-                                    <button class="btn btn-soft-danger btn-icon btn-sm rounded-circle delete-btn" data-id="${alert.id}">
-                                    <i class="ti ti-trash"></i>
-                                </button>
-                                </div>
-
-
-                                
-                            </td>
-                        </tr>`;
-                                                });
-                                            } else {
-                                                tableBody.innerHTML = `<tr><td colspan="5" class="text-center">No emergency alerts found.</td></tr>`;
+                            
+                                        for (const docSnap of querySnapshot.docs) {
+                                            const data = docSnap.data();
+                            
+                                            const userRef = data.User_id;
+                                            const busRef = data.Bus_id;
+                            
+                                            const [userSnap, busSnap] = await Promise.all([
+                                                userRef ? getDoc(userRef) : null,
+                                                busRef ? getDoc(busRef) : null
+                                            ]);
+                            
+                                            const userName = userSnap?.exists() ? `${userSnap.data().FirstName} ${userSnap.data().LastName}` : "Unknown";
+                                            const busName = busSnap?.exists() ? busSnap.data().BusName : "Unknown";
+                            
+                                            const message = data.Alert_message || "—";
+                            
+                                            let formattedTime = "—";
+                                            if (data.TimeDate && typeof data.TimeDate.toDate === "function") {
+                                                formattedTime = data.TimeDate.toDate().toLocaleString();
                                             }
+                            
+                                            alertData.push({
+                                                id: docSnap.id,
+                                                userName,
+                                                busName,
+                                                message,
+                                                time: formattedTime
+                                            });
                                         }
-
-                                        renderAlerts();
-
+                            
+                                        renderAlerts(alertData);
+                            
                                     } catch (error) {
-                                        console.error("Error fetching emergency alerts:", error);
+                                        console.error("🔥 Error fetching emergency alerts:", error.message, error.stack);
                                         tableBody.innerHTML = `<tr><td colspan="5" class="text-center text-danger">Error loading alerts</td></tr>`;
                                     }
+                            
+                                    function renderAlerts(data) {
+                                        tableBody.innerHTML = "";
+                            
+                                        if (data.length > 0) {
+                                            data.forEach((alert) => {
+                                                tableBody.innerHTML += `
+                                                    <tr>
+                                                        <td>${alert.userName}</td>
+                                                        <td>${alert.busName}</td>
+                                                        <td>${alert.message}</td>
+                                                        <td>${alert.time}</td>
+                                                        <td class="pe-3 text-center">
+                                                            <div class="hstack gap-1 justify-content-end">
+                                                                <button class="btn btn-soft-primary btn-icon btn-sm rounded-circle view-btn" data-id="${alert.id}">
+                                                                    <i class="ti ti-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-soft-danger btn-icon btn-sm rounded-circle delete-btn" data-id="${alert.id}">
+                                                                    <i class="ti ti-trash"></i>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>`;
+                                            });
+                                        } else {
+                                            tableBody.innerHTML = `<tr><td colspan="5" class="text-center">No emergency alerts found.</td></tr>`;
+                                        }
+                                    }
                                 });
-
-
+                            
+                                // Handle delete and view buttons
                                 document.addEventListener("click", async function (event) {
                                     const target = event.target.closest("button");
                                     if (!target) return;
-
+                            
                                     const alertId = target.dataset.id;
-
+                            
                                     if (target.classList.contains("view-btn")) {
-
-                                        const alert = await getBusDetails(alertId);
-
-                                        showBusDetails(alert);
+                                        const alert = await getAlertDetails(alertId);
+                                        showAlertDetails(alert);
                                     }
-
+                            
                                     if (target.classList.contains("delete-btn")) {
                                         if (confirm("Are you sure you want to delete this emergency alert?")) {
                                             try {
@@ -848,28 +930,58 @@
                                             }
                                         }
                                     }
-
                                 });
+                            
+                                async function getAlertDetails(alertId) {
+    const docRef = doc(db, "EmergencyAlert", alertId);
+    const alertDoc = await getDoc(docRef);
 
-                                async function getBusDetails(alertId) {
-                                    const docRef = doc(db, "EmergencyAlert", alertId);
-                                    const alertDoc = await getDoc(docRef);
-                                    //console.log(busDoc);
-                                    return { id: alertId, ...alertDoc.data() };
-                                }
+    if (!alertDoc.exists()) return null;
 
-                                function showBusDetails(alert) {
-                                    document.getElementById("viewUserId").innerText = alert.User_id;
-                                    document.getElementById("viewBusId").innerText = alert.Bus_id;
-                                    document.getElementById("viewAlertMessage").innerText = alert.Alert_message;
-                                    document.getElementById("viewTimeDate").innerText = alert.TimeDate;
-                                    
+    const data = alertDoc.data();
 
-                                    document.getElementById("viewDetails").classList.remove("d-none");
-                                    new bootstrap.Modal(document.getElementById("busModal")).show();
-                                }
+    // Resolve user and bus names
+    const [userSnap, busSnap] = await Promise.all([
+        data.User_id ? getDoc(data.User_id) : null,
+        data.Bus_id ? getDoc(data.Bus_id) : null
+    ]);
+
+    const userName = userSnap?.exists() ? `${userSnap.data().FirstName} ${userSnap.data().LastName}` : "Unknown";
+    const busName = busSnap?.exists() ? busSnap.data().BusName : "Unknown";
+
+    return {
+        id: alertId,
+        userName,
+        busName,
+        Alert_message: data.Alert_message || "—",
+        TimeDate: data.TimeDate?.toDate().toLocaleString() || "—"
+    };
+}
+
+                            
+function showAlertDetails(alert) {
+    document.getElementById("viewUserId").innerText = alert.userName;
+    document.getElementById("viewBusId").innerText = alert.busName;
+    document.getElementById("viewAlertMessage").innerText = alert.Alert_message;
+    document.getElementById("viewTimeDate").innerText = alert.TimeDate;
+
+    document.getElementById("viewDetails").classList.remove("d-none");
+    new bootstrap.Modal(document.getElementById("busModal")).show();
+}
 
                             </script>
+                            
+
+
+
+
+
+
+
+
+
+
+
 
 
 <!--<tbody>
