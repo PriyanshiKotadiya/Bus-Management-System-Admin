@@ -28,26 +28,6 @@
     <!-- Icons css -->
     <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
 
-    <style>
-        #plateNumberContainer {
-            display: flex;
-            gap: 5px;
-        }
-
-        #plateNumberContainer input {
-            width: 55px;
-            height: 40px;
-            text-align: center;
-            font-size: 18px;
-        }
-
-
-        #platePreview {
-            margin-top: 10px;
-            font-size: 20px;
-            font-weight: bold;
-        }
-    </style>
 </head>
 
 <body>
@@ -56,223 +36,15 @@
 
         <!-- Menu -->
         <!-- Sidenav Menu Start -->
-        <div class="sidenav-menu">
+        <div id="Sidebar"></div>
+        <script>
+            fetch('SideBar.html')
+                .then(response => response.text())
+                .then(data => document.getElementById('Sidebar').innerHTML = data);
 
-            <!-- Brand Logo -->
-            <a href="index.html" class="logo">
-                <span class="logo-light">
-                    <span class="logo-lg"><img src="assets/images/logo.png" alt="logo"></span>
-                    <span class="logo-sm"><img src="assets/images/logo-sm.png" alt="small logo"></span>
-                </span>
-
-                <span class="logo-dark">
-                    <span class="logo-lg"><img src="assets/images/logo-dark.png" alt="dark logo"></span>
-                    <span class="logo-sm"><img src="assets/images/logo-sm.png" alt="small logo"></span>
-                </span>
-            </a>
-
-            <!-- Sidebar Hover Menu Toggle Button -->
-            <button class="button-sm-hover">
-                <i class="ri-circle-line align-middle"></i>
-            </button>
-
-            <!-- Sidebar Menu Toggle Button -->
-            <button class="sidenav-toggle-button">
-                <i class="ri-menu-5-line fs-20"></i>
-            </button>
-
-            <!-- Full Sidebar Menu Close Button -->
-            <button class="button-close-fullsidebar">
-                <i class="ti ti-x align-middle"></i>
-            </button>
-
-            <div data-simplebar>
-
-                <!-- User -->
-                <div class="sidenav-user">
-                    <div class="dropdown-center text-center">
-                        <a class="topbar-link dropdown-toggle text-reset drop-arrow-none px-2" data-bs-toggle="dropdown"
-                            type="button" aria-haspopup="false" aria-expanded="false">
-                            <!--<img src="assets/images/users/avatar-1.jpg" width="46" class="rounded-circle" alt="user-image">-->
-                            <span class="d-flex gap-1 sidenav-user-name my-2">
-                                <span>
-                                    <span class="mb-0 fw-semibold lh-base fs-15">Nowak Helme</span>
-                                    <p class="my-0 fs-13 text-muted">Admin Head</p>
-                                </span>
-
-                                <i class="ri-arrow-down-s-line d-block sidenav-user-arrow align-middle"></i>
-                            </span>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                            <!-- item-->
-                            <div class="dropdown-header noti-title">
-                                <h6 class="text-overflow m-0">Welcome !</h6>
-                            </div>
-
-                            <!-- item-->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ri-account-circle-line me-1 fs-16 align-middle"></i>
-                                <span class="align-middle">My Account</span>
-                            </a>
-
-                            <!-- item-->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ri-wallet-3-line me-1 fs-16 align-middle"></i>
-                                <span class="align-middle">Wallet : <span class="fw-semibold">$89.25k</span></span>
-                            </a>
-
-                            <!-- item-->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ri-settings-2-line me-1 fs-16 align-middle"></i>
-                                <span class="align-middle">Settings</span>
-                            </a>
-
-                            <!-- item-->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ri-question-line me-1 fs-16 align-middle"></i>
-                                <span class="align-middle">Support</span>
-                            </a>
-
-                            <div class="dropdown-divider"></div>
-
-                            <!-- item-->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ri-lock-line me-1 fs-16 align-middle"></i>
-                                <span class="align-middle">Lock Screen</span>
-                            </a>
-
-                            <!-- item-->
-                            <a href="javascript:void(0);" class="dropdown-item active fw-semibold text-danger">
-                                <i class="ri-logout-box-line me-1 fs-16 align-middle"></i>
-                                <span class="align-middle">Sign Out</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!--- Sidenav Menu -->
-                <ul class="side-nav">
-                    <li class="side-nav-item">
-                        <a href="index.html" class="side-nav-link">
-                            <span class="menu-icon"><i class="ti ti-dashboard"></i></span>
-                            <span class="menu-text"> Dashboard </span>
-                            <span class="badge bg-danger rounded-pill">9+</span>
-                        </a>
-                    </li>
-
-                    <li class="side-nav-item">
-                        <!--<a href="apps-chat.html" class="side-nav-link">-->
-                        <a data-bs-toggle="collapse" href="#sidebarBuses" aria-expanded="false"
-                            aria-controls="sidebarContacts" class="side-nav-link">
-                            <span class="menu-icon"><i class="ri-bus-fill"></i></span>
-                            <span class="menu-text"> Manage Bus</span>
-                            <span class="menu-arrow"></span>
-                        </a>
-                        <div class="collapse" id="sidebarBuses">
-                            <ul class="sub-menu">
-                                <li class="side-nav-item">
-                                    <a href="Add_bus.html" class="side-nav-link">
-                                        <span class="menu-text">Add Bus</span>
-                                    </a>
-                                </li>
-                                <li class="side-nav-item">
-                                    <a href="View_bus.html" class="side-nav-link">
-                                        <span class="menu-text">View Bus</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="side-nav-item">
-                        <!--<a href="apps-chat.html" class="side-nav-link">-->
-
-                        <a data-bs-toggle="collapse" href="#sidebarEmployees" aria-expanded="false"
-                            aria-controls="sidebarContacts" class="side-nav-link">
-                            <span class="menu-icon"><i class="ti ti-user-square-rounded"></i></span>
-                            <span class="menu-text"> Manage Employee</span>
-                            <span class="menu-arrow"></span>
-                        </a>
-                        <div class="collapse" id="sidebarEmployees">
-                            <ul class="sub-menu">
-                                <li class="side-nav-item">
-                                    <a href="Add_Employee.html" class="side-nav-link">
-                                        <span class="menu-text">Add Employee</span>
-                                    </a>
-                                </li>
-                                <li class="side-nav-item">
-                                    <a href="View_Employee.html" class="side-nav-link">
-                                        <span class="menu-text">View Employee</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                        <!-- Manage Route -->
-                    <li class="side-nav-item">
-                        <a data-bs-toggle="collapse" href="#sidebarRoutes" aria-expanded="false"
-                            aria-controls="sidebarRoutes" class="side-nav-link">
-                            <span class="menu-icon"><i class="ri-route-fill"></i></span>
-                            <span class="menu-text">Manage Route</span>
-                            <span class="menu-arrow"></span>
-                        </a>
-                        <div class="collapse" id="sidebarRoutes">
-                            <ul class="sub-menu">
-                                <li class="side-nav-item">
-                                    <a href="Add_Route.html" class="side-nav-link">
-                                        <span class="menu-text">Add Route</span>
-                                    </a>
-                                </li>
-                                <li class="side-nav-item">
-                                    <a href="View_Route.html" class="side-nav-link">
-                                        <span class="menu-text">View Route</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <!-- Manage Schedule -->
-                    <li class="side-nav-item">
-                        <a data-bs-toggle="collapse" href="#sidebarSchedules" aria-expanded="false"
-                            aria-controls="sidebarSchedules" class="side-nav-link">
-                            <span class="menu-icon"><i class="ri-calendar-2-line"></i></span>
-                            <span class="menu-text">Manage Schedule</span>
-                            <span class="menu-arrow"></span>
-                        </a>
-                        <div class="collapse" id="sidebarSchedules">
-                            <ul class="sub-menu">
-                                <li class="side-nav-item">
-                                    <a href="Add_Schedule.html" class="side-nav-link">
-                                        <span class="menu-text">Add Schedule</span>
-                                    </a>
-                                </li>
-                                <li class="side-nav-item">
-                                    <a href="View_Schedule.html" class="side-nav-link">
-                                        <span class="menu-text">View Schedule</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="side-nav-item">
-                        <a href="Manage_Discount.html" class="side-nav-link">
-                            <span class="menu-icon"><i class="ri-discount-percent-line"></i></span>
-                            <span class="menu-text"> Manage Discount </span>
-                        </a>
-                    </li>
-                    <li class="side-nav-item">
-                        <a href="Emergency.html" class="side-nav-link">
-                            <span class="menu-icon"><i class="ri-alarm-warning-line"></i></span>
-                            <span class="menu-text"> Emergency </span>
-                        </a>
-                    </li>
-                    </li>
-                    <!--deleted-->
-                    <div class="clearfix"></div>
-            </div>
-        </div>
+        </script>
         <!-- Sidenav Menu End -->
+
         <!-- Topbar Start -->
         <header class="app-topbar" id="header">
             <div class="page-container topbar-menu">
@@ -712,6 +484,7 @@
             </div>
         </header>
         <!-- Topbar End -->
+
         <!-- Search Modal -->
         <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-lg">
@@ -730,10 +503,6 @@
                 </div>
             </div>
         </div>
-
-
-
-
 
 
         <!-- ============================================================== -->
@@ -766,6 +535,7 @@
                                     </select>
                                 </div>
                             </div>
+
                             <!-- 🔹 Modal for View and Edit -->
                             <div class="modal fade" id="busModal" tabindex="-1" aria-labelledby="busModalLabel"
                                 aria-hidden="true">
@@ -777,9 +547,10 @@
                                                 aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
+
                                             <!-- 🔹 View Mode -->
-                                            <div id="viewDetails" class="d-none" <p><strong>Bus Id:</strong> <span
-                                                    id="viewBusId"></span></p>
+                                            <div id="viewDetails" class="d-none">
+                                                <p><strong>Bus Id:</strong> <span id="viewBusId"></span></p>
                                                 <p><strong>Source:</strong> <span id="viewSource"></span></p>
                                                 <p><strong>Destination:</strong> <span id="viewDestination"></span></p>
                                                 <p><strong>Destination_km:</strong> <span id="viewDestinationKm"></span>
@@ -787,11 +558,12 @@
                                                 <p><strong>Estimated_time:</strong> <span id="viewEstimatedTime"></span>
                                                 </p>
                                                 <p><strong>Status:</strong> <span id="viewStatus"></span></p>
-
                                             </div>
 
                                             <!-- 🔹 Edit Mode -->
                                             <form class="needs-validation" id="userForm" novalidate>
+                                                <input type="hidden" id="editRouteId">
+
                                                 <div class="mb-3">
                                                     <label class="form-label" for="busName">Bus Name</label>
                                                     <select class="form-control" id="busName" required>
@@ -846,87 +618,56 @@
 
                                                 <script type="module">
                                                     import { db } from "./assets/js/firebase-config.js";
-                                                    import { collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
-
+                                                    import {
+                                                        collection,
+                                                        addDoc,
+                                                        getDocs,
+                                                        getDoc,
+                                                        doc,
+                                                        updateDoc
+                                                    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+                                                
                                                     document.addEventListener("DOMContentLoaded", async function () {
                                                         const busSelect = document.getElementById("busName");
                                                         const sourceSelect = document.getElementById("sourceStation");
                                                         const destinationSelect = document.getElementById("destinationStation");
-
+                                                
                                                         try {
-                                                            // Fetch Bus Names
+                                                            // Load bus names
                                                             const busSnapshot = await getDocs(collection(db, "Bus_Details"));
-                                                            busSnapshot.forEach((doc) => {
-                                                                const bus = doc.data();
+                                                            busSnapshot.forEach((docSnap) => {
+                                                                const bus = docSnap.data();
                                                                 if (bus.BusName) {
                                                                     const option = document.createElement("option");
-                                                                    option.value = doc.id;
+                                                                    option.value = docSnap.id;
                                                                     option.text = bus.BusName;
                                                                     busSelect.appendChild(option);
                                                                 }
                                                             });
-
-                                                            // Fetch Station Names
+                                                
+                                                            // Load station names
                                                             const stationSnapshot = await getDocs(collection(db, "Station"));
-                                                            stationSnapshot.forEach((doc) => {
-                                                                const station = doc.data();
+                                                            stationSnapshot.forEach((docSnap) => {
+                                                                const station = docSnap.data();
                                                                 if (station.Name) {
                                                                     const sourceOption = document.createElement("option");
-                                                                    sourceOption.value = doc.id;
+                                                                    sourceOption.value = docSnap.id;
                                                                     sourceOption.text = station.Name;
-
+                                                
                                                                     const destOption = sourceOption.cloneNode(true);
-
+                                                
                                                                     sourceSelect.appendChild(sourceOption);
                                                                     destinationSelect.appendChild(destOption);
                                                                 }
                                                             });
-
+                                                
                                                         } catch (error) {
                                                             console.error("Error loading dropdown data:", error);
                                                         }
-
-                                                        // Handle Form Submit
-                                                        document.getElementById("userForm").addEventListener("submit", async function (event) {
-                                                            event.preventDefault();
-
-                                                            const form = event.target;
-                                                            if (!form.checkValidity()) {
-                                                                form.classList.add("was-validated");
-                                                                return;
-                                                            }
-
-                                                            const busId = document.getElementById("busName").value;
-                                                            const source = document.getElementById("sourceStation").value;
-                                                            const destination = document.getElementById("destinationStation").value;
-                                                            const distanceKm = document.getElementById("distanceKm").value;
-                                                            const estimatedTime = document.getElementById("estimatedTime").value;
-                                                            const status = document.getElementById("routeStatus").value;
-
-                                                            try {
-                                                                await addDoc(collection(db, "Route"), {
-                                                                    busId: busId,
-                                                                    Source: source,
-                                                                    Destination: destination,
-                                                                    Destination_km: distanceKm,
-                                                                    Estimated_time: estimatedTime,
-                                                                    Status: status
-                                                                });
-
-                                                                alert("Route added successfully!");
-                                                                form.reset();
-                                                                form.classList.remove("was-validated");
-                                                            } catch (error) {
-                                                                console.error("Error adding route:", error);
-                                                                alert("Failed to add route. Please try again.");
-                                                            }
-                                                        });
+                                                
                                                     });
                                                 </script>
-
-
-
-
+                                                 
                                             </form>
 
                                         </div>
@@ -934,7 +675,7 @@
                                 </div>
                             </div>
 
-                            <!-- 🔹 Table for Bus Details -->
+                            <!-- 🔹 Table for route Details -->
                             <div class="table-responsive">
                                 <table class="table table-hover text-nowrap mb-0">
                                     <thead class="bg-light-subtle">
@@ -964,556 +705,332 @@
                                 } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 
                                 document.addEventListener("DOMContentLoaded", async function () {
-                                    const busRef = collection(db, "Route");
+                                    const routeRef = collection(db, "Route");
                                     const tableBody = document.getElementById("busTableBody");
                                     const searchInput = document.getElementById("searchInput");
                                     const categoryFilter = document.getElementById("userTypeFilter");
 
-                                    let busData = [];
+                                    let routeData = [];
 
                                     try {
-                                        const querySnapshot = await getDocs(busRef);
-                                        querySnapshot.forEach((docSnap) => {
-                                            const bus = docSnap.data();
-                                            const busId = docSnap.id;
-                                            busData.push({ id: busId, ...bus });
-                                        });
+                                        const querySnapshot = await getDocs(routeRef);
 
-                                        renderBuses();
+                                        for (const docSnap of querySnapshot.docs) {
+                                            const route = docSnap.data();
+                                            const routeId = docSnap.id;
+
+                                            // Fetch Bus name
+                                            let busName = "N/A";
+                                            if (route.busId) {
+                                                try {
+                                                    let busRef;
+
+                                                    if (typeof route.busId === "object" && route.busId.path) {
+                                                        busRef = doc(db, route.busId.path); // from reference path
+                                                    } else if (typeof route.busId === "string") {
+                                                        const busIdOnly = route.busId.split("/").pop();
+                                                        busRef = doc(db, "Bus_Details", busIdOnly); // fallback
+                                                    }
+
+                                                    if (busRef) {
+                                                        const busDoc = await getDoc(busRef);
+                                                        if (busDoc.exists()) {
+                                                            const busData = busDoc.data();
+                                                            busName = busData.BusName || "N/A";  // ✅ corrected field name
+                                                        }
+                                                    }
+                                                } catch (err) {
+                                                    console.warn("Error fetching busId:", err);
+                                                }
+                                            }
+
+
+                                            // SOURCE
+                                            let sourceName = "N/A";
+                                            if (route.Source && typeof route.Source === "object" && route.Source.path) {
+                                                try {
+                                                    const sourceRef = doc(db, route.Source.path);
+                                                    const sourceDoc = await getDoc(sourceRef);
+                                                    if (sourceDoc.exists()) {
+                                                        const sourceData = sourceDoc.data();
+                                                        sourceName = sourceData.Name || "N/A";
+                                                    }
+                                                } catch (err) {
+                                                    console.warn("Error loading source:", err);
+                                                }
+                                            }
+
+                                            // DESTINATION
+                                            let destinationName = "N/A";
+                                            if (route.Destination && typeof route.Destination === "object" && route.Destination.path) {
+                                                try {
+                                                    const destRef = doc(db, route.Destination.path);
+                                                    const destDoc = await getDoc(destRef);
+                                                    if (destDoc.exists()) {
+                                                        const destData = destDoc.data();
+                                                        destinationName = destData.Name || "N/A";
+                                                    }
+                                                } catch (err) {
+                                                    console.warn("Error loading destination:", err);
+                                                }
+                                            }
+
+                                            routeData.push({
+                                                id: routeId,
+                                                busName,
+                                                sourceName,
+                                                destinationName,
+                                                Destination_km: route.Destination_km,
+                                                Estimated_time: route.Estimated_time,
+                                                Status: route.Status
+                                            });
+                                        }
+
+
+                                        renderRoutes();
 
                                         // Event listeners
-                                        searchInput.addEventListener("input", () => renderBuses(searchInput.value, categoryFilter.value));
-                                        categoryFilter.addEventListener("change", () => renderBuses(searchInput.value, categoryFilter.value));
+                                        searchInput.addEventListener("input", () => renderRoutes(searchInput.value, categoryFilter.value));
+                                        categoryFilter.addEventListener("change", () => renderRoutes(searchInput.value, categoryFilter.value));
 
                                     } catch (error) {
                                         console.error("Error fetching Route data:", error);
                                         tableBody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">Error loading data</td></tr>`;
                                     }
 
-                                    function renderBuses(filterText = "", filterCategory = "") {
+                                    function renderRoutes(filterText = "", filterCategory = "") {
                                         tableBody.innerHTML = "";
 
-                                        let filtered = busData.filter((bus) => {
-                                            const text = `${bus.busId} ${bus.Source} ${bus.Destination} ${bus.Destination_km} ${bus.Estimated_time} ${bus.Status}`.toLowerCase();
+                                        let filtered = routeData.filter((route) => {
+                                            const text = `${route.busName} ${route.sourceName} ${route.destinationName} ${route.Destination_km} ${route.Estimated_time} ${route.Status}`.toLowerCase();
                                             const matchesSearch = text.includes(filterText.toLowerCase());
-                                            const matchesCategory = filterCategory ? bus.Status === filterCategory : true;
+                                            const matchesCategory = filterCategory ? route.Status === filterCategory : true;
                                             return matchesSearch && matchesCategory;
                                         });
 
                                         if (filtered.length > 0) {
-                                            filtered.forEach((bus) => {
+                                            filtered.forEach((route) => {
                                                 tableBody.innerHTML += `
-                                                    <tr>
-                                                        <td>${bus.busId}</td>
-                                                        <td>${bus.Source}</td>
-                                                        <td>${bus.Destination}</td>
-                                                        <td>${bus.Destination_km}</td>
-                                                        <td>${bus.Estimated_time}</td>
-                                                        <td>${bus.Status}</td>
-                                                        <td>
-                                                            <div class="hstack gap-1 justify-content-end">
-                                                                <button data-id="${bus.id}" class="btn btn-soft-primary btn-icon btn-sm rounded-circle view-btn">
-                                                                    <i class="ti ti-eye"></i>
-                                                                </button>
-                                                                <button data-id="${bus.id}" class="btn btn-soft-success btn-icon btn-sm rounded-circle edit-btn">
-                                                                    <i class="ti ti-edit fs-16"></i>
-                                                                </button>
-                                                                <button data-id="${bus.id}" class="btn btn-soft-danger btn-icon btn-sm rounded-circle delete-btn">
-                                                                    <i class="ti ti-trash"></i>
-                                                                </button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                `;
+                    <tr>
+                        <td>${route.busName}</td>
+                        <td>${route.sourceName}</td>
+                        <td>${route.destinationName}</td>
+                        <td>${route.Destination_km}</td>
+                        <td>${route.Estimated_time}</td>
+                        <td>${route.Status}</td>
+                        <td>
+                            <div class="hstack gap-1 justify-content-end">
+                                <button data-id="${route.id}" class="btn btn-soft-primary btn-icon btn-sm rounded-circle view-btn">
+                                    <i class="ti ti-eye"></i>
+                                </button>
+                                <button data-id="${route.id}" class="btn btn-soft-success btn-icon btn-sm rounded-circle edit-btn">
+                                    <i class="ti ti-edit fs-16"></i>
+                                </button>
+                                <button data-id="${route.id}" class="btn btn-soft-danger btn-icon btn-sm rounded-circle delete-btn">
+                                    <i class="ti ti-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
                                             });
                                         } else {
                                             tableBody.innerHTML = `<tr><td colspan="7" class="text-center">No routes found.</td></tr>`;
                                         }
                                     }
+                                });
 
-                                    // View / Edit / Delete Actions
-                                    document.addEventListener("click", async function (event) {
-                                        const target = event.target.closest("button");
-                                        if (!target) return;
 
-                                        const busId = target.dataset.id;
-                                        if (!busId) return;
+                                // View / Edit / Delete Actions
+                                document.addEventListener("click", async function (event) {
+                                    const target = event.target.closest("button");
+                                    if (!target) return;
 
-                                        if (target.classList.contains("view-btn")) {
-                                            const bus = await getBusDetails(busId);
-                                            showBusDetails(bus);
+                                    const id = target.dataset.id;
+                                    if (!id) return;
+
+                                    // 🟦 View Button
+                                    if (target.classList.contains("view-btn")) {
+                                        const route = await getRouteDetails(id);
+                                        showRouteDetails(route);
+                                    }
+
+                                    // 🟩 Edit Button
+                                    if (target.classList.contains("edit-btn")) {
+                                        const route = await getRouteDetails(id); // get route, not bus
+                                        fillEditForm(route, id); // also pass ID
+                                    }
+
+                                    // ❌ Delete
+                                    if (target.classList.contains("delete-btn")) {
+                                        if (confirm("Are you sure you want to deactivate this route?")) {
+                                            await updateDoc(doc(db, "Route", id), { Status: "Inactive" });
+                                            alert("Route deactivated successfully!");
+                                            location.reload();
                                         }
+                                    }
+                                });
 
-                                        if (target.classList.contains("edit-btn")) {
-                                            const bus = await getBusDetails(busId);
-                                            fillEditForm(bus);
-                                            new bootstrap.Modal(document.getElementById("busModal")).show();
-                                        }
+                                async function getRouteDetails(routeId) {
+                                    const routeRef = doc(db, "Route", routeId);
+                                    const routeSnap = await getDoc(routeRef);
+                                    if (routeSnap.exists()) {
+                                        return routeSnap.data();
+                                    } else {
+                                        console.error("No route found for ID:", routeId);
+                                        return null;
+                                    }
+                                }
 
-                                        if (target.classList.contains("delete-btn")) {
-                                            if (confirm("Are you sure you want to deactivate this route?")) {
-                                                await updateDoc(doc(db, "Route", busId), { Status: "Inactive" });
-                                                alert("Route deactivated successfully!");
-                                                location.reload(); // Refreshes the list
+
+                                async function showRouteDetails(route) {
+                                    if (!route) return;
+
+                                    const busRef = route.busId;
+                                    const sourceRef = route.Source;
+                                    const destinationRef = route.Destination;
+
+                                    let busName = "-", sourceName = "-", destinationName = "-";
+
+                                    try {
+                                        if (busRef) {
+                                            const busSnap = await getDoc(busRef);
+                                            if (busSnap.exists()) {
+                                                busName = busSnap.data().BusName || "-";
                                             }
                                         }
-                                    });
 
-                                    async function getBusDetails(busId) {
-                                        const docRef = doc(db, "Route", busId);
-                                        const busDoc = await getDoc(docRef);
-                                        return { id: busId, ...busDoc.data() };
-                                    }
-
-                                    function showBusDetails(bus) {
-                                        // Fill view-only fields
-                                        document.getElementById("viewBusId").innerText = bus.busId;
-                                        document.getElementById("viewSource").innerText = bus.Source;
-                                        document.getElementById("viewDestination").innerText = bus.Destination;
-                                        document.getElementById("viewDestinationKm").innerText = bus.Destination_km;
-                                        document.getElementById("viewEstimatedTime").innerText = bus.Estimated_time;
-                                        document.getElementById("viewStatus").innerText = bus.Status;
-
-                                        // Show view, hide edit
-                                        document.getElementById("viewDetails").classList.remove("d-none");
-                                        document.getElementById("editBusForm").classList.add("d-none");
-
-                                        new bootstrap.Modal(document.getElementById("busModal")).show();
-                                    }
-
-                                    function fillEditForm(bus) {
-                                        // Fill editable form fields
-                                        document.getElementById("editRouteId").value = bus.id;
-                                        document.getElementById("editBusId").value = bus.busId;
-                                        document.getElementById("editSource").value = bus.Source;
-                                        document.getElementById("editDestination").value = bus.Destination;
-                                        document.getElementById("editDestinationKm").value = bus.Destination_km;
-                                        document.getElementById("editEstimatedTime").value = bus.Estimated_time;
-                                        document.getElementById("editStatus").value = bus.Status;
-
-                                        // Show edit, hide view
-                                        document.getElementById("editBusForm").classList.remove("d-none");
-                                        document.getElementById("viewDetails").classList.add("d-none");
-
-                                        new bootstrap.Modal(document.getElementById("busModal")).show();
-                                    }
-
-                                    document.getElementById("editBusForm").addEventListener("submit", async function (e) {
-                                        e.preventDefault();
-
-                                        const routeId = document.getElementById("editRouteId").value;
-
-                                        const updatedData = {
-                                            busId: document.getElementById("editBusId").value.trim(),
-                                            Source: document.getElementById("editSource").value.trim(),
-                                            Destination: document.getElementById("editDestination").value.trim(),
-                                            Destination_km: document.getElementById("editDestinationKm").value.trim(),
-                                            Estimated_time: document.getElementById("editEstimatedTime").value.trim(),
-                                            Status: document.getElementById("editStatus").value.trim()
-                                        };
-
-                                        try {
-                                            await updateDoc(doc(db, "Route", routeId), updatedData);
-                                            alert("Route updated successfully!");
-                                            location.reload();
-                                        } catch (err) {
-                                            alert("Error updating route: " + err.message);
+                                        if (sourceRef) {
+                                            const sourceSnap = await getDoc(sourceRef);
+                                            if (sourceSnap.exists()) {
+                                                sourceName = sourceSnap.data().Name || "-";
+                                            }
                                         }
-                                    });
-                                });
+
+                                        if (destinationRef) {
+                                            const destSnap = await getDoc(destinationRef);
+                                            if (destSnap.exists()) {
+                                                destinationName = destSnap.data().Name || "-";
+                                            }
+                                        }
+                                    } catch (error) {
+                                        console.error("Error fetching references:", error);
+                                    }
+
+                                    // Fill in view fields
+                                    document.getElementById("viewBusId").textContent = busName;
+                                    document.getElementById("viewSource").textContent = sourceName;
+                                    document.getElementById("viewDestination").textContent = destinationName;
+                                    document.getElementById("viewDestinationKm").textContent = route.Destination_km || "-";
+                                    document.getElementById("viewEstimatedTime").textContent = route.Estimated_time || "-";
+                                    document.getElementById("viewStatus").textContent = route.Status || "-";
+
+                                    // Show view, hide edit form
+                                    document.getElementById("viewDetails").classList.remove("d-none");
+                                    document.getElementById("userForm").classList.add("d-none"); // hides edit form if it's visible
+
+                                    // Show modal
+                                    new bootstrap.Modal(document.getElementById("busModal")).show();
+                                }
+
+
+                                async function fillEditForm(route, id) {
+                                    document.getElementById("editRouteId").value = id;
+
+                                    // Resolve busId (reference)
+                                    let busId = "";
+                                    if (route.busId) {
+                                        const busSnap = await getDoc(route.busId);
+                                        if (busSnap.exists()) {
+                                            busId = route.busId.id; // This sets the select option value to match the bus dropdown
+                                        }
+                                    }
+
+                                    // Resolve Source (reference)
+                                    let sourceId = "";
+                                    if (route.Source) {
+                                        const sourceSnap = await getDoc(route.Source);
+                                        if (sourceSnap.exists()) {
+                                            sourceId = route.Source.id;
+                                        }
+                                    }
+
+                                    // Resolve Destination (reference)
+                                    let destinationId = "";
+                                    if (route.Destination) {
+                                        const destSnap = await getDoc(route.Destination);
+                                        if (destSnap.exists()) {
+                                            destinationId = route.Destination.id;
+                                        }
+                                    }
+
+                                    // Fill form fields
+                                    document.getElementById("busName").value = busId;
+                                    document.getElementById("sourceStation").value = sourceId;
+                                    document.getElementById("destinationStation").value = destinationId;
+                                    document.getElementById("distanceKm").value = route.Destination_km || "";
+                                    document.getElementById("estimatedTime").value = route.Estimated_time || "";
+                                    document.getElementById("routeStatus").value = route.Status || "";
+
+                                    // Show form, hide view
+                                    document.getElementById("userForm").classList.remove("d-none");
+                                    document.getElementById("viewDetails").classList.add("d-none");
+
+                                    // Show modal
+                                    new bootstrap.Modal(document.getElementById("busModal")).show();
+                                }
+
+
+                                document.getElementById("userForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const form = event.target;
+    if (!form.checkValidity()) {
+        form.classList.add("was-validated");
+        return;
+    }
+
+    const routeId = document.getElementById("editRouteId").value.trim(); // always check hidden field
+    const busId = document.getElementById("busName").value;
+    const source = document.getElementById("sourceStation").value;
+    const destination = document.getElementById("destinationStation").value;
+    const distanceKm = document.getElementById("distanceKm").value;
+    const estimatedTime = document.getElementById("estimatedTime").value;
+    const status = document.getElementById("routeStatus").value;
+
+    if (!routeId) {
+        alert("Route ID not found. Cannot update.");
+        return;
+    }
+
+    const routeData = {
+        busId: doc(db, "Bus_Details", busId),
+        Source: doc(db, "Station", source),
+        Destination: doc(db, "Station", destination),
+        Destination_km: distanceKm,
+        Estimated_time: estimatedTime,
+        Status: status
+    };
+
+    try {
+        await updateDoc(doc(db, "Route", routeId), routeData);
+        alert("Route updated successfully!");
+
+        form.reset();
+        form.classList.remove("was-validated");
+        document.getElementById("editRouteId").value = ""; // clear hidden ID
+        location.reload();
+
+    } catch (error) {
+    console.error("Error updating route:", error.message);
+    alert("Failed to update route: " + error.message);
+}
+
+});
+
                             </script>
 
-                            <!--<tbody>
-    <tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck2">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2026</a></span></td>
-        <td>Fashion</td>
-        <td><span class="text-muted">12 Apr 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-2.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Raul Villa</h6>
-            </div>
-        </td>
-        <td>$42,430</td>
-        <td><span class="text-muted">12 Apr 2024</span></td>
-        <td>
-            <span class="badge bg-success-subtle text-success fs-12 p-1">Paid</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck3">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2025</a></span></td>
-        <td>Electronics</td>
-        <td><span class="text-muted">14 Apr 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-3.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Fae Sims</h6>
-            </div>
-        </td>
-        <td>$416</td>
-        <td><span class="text-muted">24 Apr 2024</span></td>
-        <td>
-            <span class="badge bg-warning-subtle text-warning fs-12 p-1">Overdue</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck4">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2024</a></span></td>
-        <td>Mobile Accessories</td>
-        <td><span class="text-muted">15 Apr 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-4.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">David Roderick</h6>
-            </div>
-        </td>
-        <td>$187</td>
-        <td><span class="text-muted">25 Apr 2024</span></td>
-        <td>
-            <span class="badge bg-success-subtle text-success fs-12 p-1">Paid</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck5">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2023</a></span></td>
-        <td>Electronics</td>
-        <td><span class="text-muted">6 Dec 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-5.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">James Zavel</h6>
-            </div>
-        </td>
-        <td>$165</td>
-        <td><span class="text-muted">14 Dec 2024</span></td>
-        <td>
-            <span class="badge bg-success-subtle text-success fs-12 p-1">Paid</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck6">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2022</a></span></td>
-        <td>Electronics</td>
-        <td><span class="text-muted">1 Jan 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-6.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Denese Martin</h6>
-            </div>
-        </td>
-        <td>$165</td>
-        <td><span class="text-muted">14 Jan 2024</span></td>
-        <td>
-            <span class="badge bg-danger-subtle text-danger fs-12 p-1">Cancelled</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck7">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2021</a></span></td>
-        <td>Watches</td>
-        <td><span class="text-muted">2 Dec 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-7.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Jack Nunnally</h6>
-            </div>
-        </td>
-        <td>$192</td>
-        <td><span class="text-muted">2 Dec 2024</span></td>
-        <td>
-            <span class="badge bg-warning-subtle text-warning fs-12 p-1">Overdue</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck8">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2020</a></span></td>
-        <td>Bags</td>
-        <td><span class="text-muted">12 May 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-8.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Margaret Shaw</h6>
-            </div>
-        </td>
-        <td>$159</td>
-        <td><span class="text-muted">24 May 2024</span></td>
-        <td>
-            <span class="badge bg-success-subtle text-success fs-12 p-1">Paid</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck9">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2019</a></span></td>
-        <td>Cloth's</td>
-        <td><span class="text-muted">21 Jun 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-9.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Anthony Williams</h6>
-            </div>
-        </td>
-        <td>$259</td>
-        <td><span class="text-muted">1 July 2024</span></td>
-        <td>
-            <span class="badge bg-danger-subtle text-danger fs-12 p-1">Cancelled</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck10">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2018</a></span></td>
-        <td>Sofa</td>
-        <td><span class="text-muted">12 Aug 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-10.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Axie Barnes</h6>
-            </div>
-        </td>
-        <td>$259</td>
-        <td><span class="text-muted">28 Aug 2024</span></td>
-        <td>
-            <span class="badge bg-success-subtle text-success fs-12 p-1">Paid</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
-                            <!--<tr>
-        <td class="ps-3">
-            <input type="checkbox" class="form-check-input" id="customCheck11">
-        </td>
-        <td><span class="fw-semibold"><a href="apps-invoice-details.html" class="text-reset">#WA-2017</a></span></td>
-        <td>Shoes</td>
-        <td><span class="text-muted">8 Aug 2024</span></td>
-        <td>
-            <div class="d-flex align-items-center gap-2">
-                <div class="avatar-sm">
-                    <img src="assets/images/users/avatar-1.jpg" alt=""
-                         class="img-fluid rounded-circle">
-                </div>
-                <h6 class="fs-14 mb-0">Glen Morning</h6>
-            </div>
-        </td>
-        <td>$256</td>
-        <td><span class="text-muted">30 Aug 2024</span></td>
-        <td>
-            <span class="badge bg-warning-subtle text-warning fs-12 p-1">Pending</span>
-        </td>
-        <td class="pe-3">
-            <div class="hstack gap-1 justify-content-end">
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-eye"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-success btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-edit fs-16"></i>
-                </a>
-                <a href="javascript:void(0);"
-                   class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
-                    <i class="ti ti-trash"></i>
-                </a>
-            </div>
-        </td>
-    </tr>-->
-                            <!-- end table-row -->
+                            <!--<tbody> -->
                             <!--</tbody>--><!-- end table-body -->
                             </table><!-- end table -->
                         </div>
@@ -1549,7 +1066,7 @@
                 <div class="page-container">
                     <div class="row">
                         <div class="col-md-6 text-center text-md-start">
-                            <script>document.write(new Date().getFullYear())</script> � Adminto - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                            <script>document.write(new Date().getFullYear())</script>   Adminto - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
                         </div>
                         <div class="col-md-6">
                             <div class="text-md-end footer-links d-none d-md-block">
