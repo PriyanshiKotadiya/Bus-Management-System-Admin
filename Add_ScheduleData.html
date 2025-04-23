@@ -771,10 +771,10 @@ displayRouteName();
                                             return;
                                         }
                                 
-                                        // Convert shiftDate to dd/mm/yyyy format
                                         const rawDate = document.getElementById("shiftDate").value;
-                                        const [yyyy, mm, dd] = rawDate.split("-");
-                                        const formattedDate = `${dd}/${mm}/${yyyy}`;
+const [yyyy, mm, dd] = rawDate.split("-");
+const formattedDate = `${parseInt(dd)}/${parseInt(mm)}/${yyyy}`;
+
                                 
                                         // Get Firestore references
                                         const busRef = doc(db, "Bus_Details", document.getElementById("busName").value);
