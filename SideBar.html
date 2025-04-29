@@ -97,106 +97,119 @@
 
             <!--- Sidenav Menu -->
            <!-- Sidenav Menu -->
-<ul class="side-nav">
-    <li class="side-nav-item">
-        <a href="index.html" class="side-nav-link">
-            <span class="menu-icon"><i class="ti ti-dashboard"></i></span>
-            <span class="menu-text"> Dashboard </span>
-            <span class="badge bg-danger rounded-pill">9+</span>
-        </a>
-    </li>
+            <ul class="side-nav">
+                <li class="side-nav-item">
+                    <a href="index.html" class="side-nav-link">
+                        <span class="menu-icon"><i class="ti ti-dashboard"></i></span>
+                        <span class="menu-text"> Dashboard </span>
+                        <span class="badge bg-danger rounded-pill">9+</span>
+                    </a>
+                </li>
 
-    <!-- Manage Bus -->
-    <li class="side-nav-item">
-        <a data-bs-toggle="collapse" href="#sidebarBuses" aria-expanded="false" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-bus-fill"></i></span>
-            <span class="menu-text"> Manage Bus</span>
-            <span class="menu-arrow"></span>
-        </a>
-        <div class="collapse" id="sidebarBuses">
-            <ul class="sub-menu">
-                <li class="side-nav-item"><a href="Add_bus.html" class="side-nav-link">Add Bus</a></li>
-                <li class="side-nav-item"><a href="View_bus.html" class="side-nav-link">View Bus</a></li>
+                <!-- Manage Bus -->
+                <li class="side-nav-item">
+                    <a data-bs-toggle="collapse" href="#sidebarBuses" aria-expanded="false" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-bus-fill"></i></span>
+                        <span class="menu-text"> Manage Bus</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarBuses">
+                        <ul class="sub-menu">
+                            <li class="side-nav-item"><a href="Add_bus.html" class="side-nav-link">Add Bus</a></li>
+                            <li class="side-nav-item"><a href="View_bus.html" class="side-nav-link">View Bus</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Manage Employee -->
+                <li class="side-nav-item">
+                    <a data-bs-toggle="collapse" href="#sidebarEmployees" aria-expanded="false" class="side-nav-link">
+                        <span class="menu-icon"><i class="ti ti-user-square-rounded"></i></span>
+                        <span class="menu-text"> Manage Employee</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarEmployees">
+                        <ul class="sub-menu">
+                            <li class="side-nav-item"><a href="Add_Employee.html" class="side-nav-link">Add Employee</a></li>
+                            <li class="side-nav-item"><a href="View_Employee.html" class="side-nav-link">View Employee</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Manage Discount -->
+                <li class="side-nav-item">
+                    <a href="Manage_Discount.html" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-discount-percent-line"></i></span>
+                        <span class="menu-text"> Manage Discount </span>
+                    </a>
+                </li>
+
+                <!-- Manage Stations -->
+                <li class="side-nav-item">
+                    <a data-bs-toggle="collapse" href="#sidebarStations" aria-expanded="false" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-map-pin-line"></i></span>
+                        <span class="menu-text"> Manage Stations</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarStations">
+                        <ul class="sub-menu">
+                            <li class="side-nav-item"><a href="Add_Station.html" class="side-nav-link">Add Station</a></li>
+                            <li class="side-nav-item"><a href="View_Station.html" class="side-nav-link">View Station</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Manage Route -->
+                <li class="side-nav-item">
+                    <a data-bs-toggle="collapse" href="#sidebarRoutes" aria-expanded="false" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-route-fill"></i></span>
+                        <span class="menu-text"> Manage Route</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarRoutes">
+                        <ul class="sub-menu">
+                            <li class="side-nav-item"><a href="Add_Route.html" class="side-nav-link">Add Route</a></li>
+                            <li class="side-nav-item"><a href="View_Route.html" class="side-nav-link">View Route</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Manage Schedule -->
+                <li class="side-nav-item">
+                    <a data-bs-toggle="collapse" href="#sidebarSchedules" aria-expanded="false" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-calendar-2-line"></i></span>
+                        <span class="menu-text">Manage Schedule</span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <div class="collapse" id="sidebarSchedules">
+                        <ul class="sub-menu">
+                            <li class="side-nav-item"><a href="Add_Schedule.html" class="side-nav-link">Add Schedule</a></li>
+                            <li class="side-nav-item"><a href="View_Schedule.html" class="side-nav-link">View Schedule</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!--Pass Requests-->
+                <li class="side-nav-item">
+                    <a href="PassRequest_List.html" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-discount-percent-line"></i></span>
+                        <span class="menu-text">Pass Requests </span>
+                    </a>
+                </li>
+                <!-- Booking -->
+                <li class="side-nav-item">
+                    <a href="View_Booking.html" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-file-list-line"></i></span>
+                        <span class="menu-text">Passenger Booking </span>
+                    </a>
+                </li>
+                <!-- Emergency -->
+                <li class="side-nav-item">
+                    <a href="Emergency.html" class="side-nav-link">
+                        <span class="menu-icon"><i class="ri-alarm-warning-line"></i></span>
+                        <span class="menu-text"> Emergency </span>
+                    </a>
+                </li>
             </ul>
-        </div>
-    </li>
-
-    <!-- Manage Employee -->
-    <li class="side-nav-item">
-        <a data-bs-toggle="collapse" href="#sidebarEmployees" aria-expanded="false" class="side-nav-link">
-            <span class="menu-icon"><i class="ti ti-user-square-rounded"></i></span>
-            <span class="menu-text"> Manage Employee</span>
-            <span class="menu-arrow"></span>
-        </a>
-        <div class="collapse" id="sidebarEmployees">
-            <ul class="sub-menu">
-                <li class="side-nav-item"><a href="Add_Employee.html" class="side-nav-link">Add Employee</a></li>
-                <li class="side-nav-item"><a href="View_Employee.html" class="side-nav-link">View Employee</a></li>
-            </ul>
-        </div>
-    </li>
-
-    <!-- Manage Discount -->
-    <li class="side-nav-item">
-        <a href="Manage_Discount.html" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-discount-percent-line"></i></span>
-            <span class="menu-text"> Manage Discount </span>
-        </a>
-    </li>
-
-    <!-- Manage Stations -->
-    <li class="side-nav-item">
-        <a data-bs-toggle="collapse" href="#sidebarStations" aria-expanded="false" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-map-pin-line"></i></span>
-            <span class="menu-text"> Manage Stations</span>
-            <span class="menu-arrow"></span>
-        </a>
-        <div class="collapse" id="sidebarStations">
-            <ul class="sub-menu">
-                <li class="side-nav-item"><a href="Add_Station.html" class="side-nav-link">Add Station</a></li>
-                <li class="side-nav-item"><a href="View_Station.html" class="side-nav-link">View Station</a></li>
-            </ul>
-        </div>
-    </li>
-
-    <!-- Manage Route -->
-    <li class="side-nav-item">
-        <a data-bs-toggle="collapse" href="#sidebarRoutes" aria-expanded="false" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-route-fill"></i></span>
-            <span class="menu-text"> Manage Route</span>
-            <span class="menu-arrow"></span>
-        </a>
-        <div class="collapse" id="sidebarRoutes">
-            <ul class="sub-menu">
-                <li class="side-nav-item"><a href="Add_Route.html" class="side-nav-link">Add Route</a></li>
-                <li class="side-nav-item"><a href="View_Route.html" class="side-nav-link">View Route</a></li>
-            </ul>
-        </div>
-    </li>
-
-    <!-- Manage Schedule -->
-    <li class="side-nav-item">
-        <a data-bs-toggle="collapse" href="#sidebarSchedules" aria-expanded="false" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-calendar-2-line"></i></span>
-            <span class="menu-text">Manage Schedule</span>
-            <span class="menu-arrow"></span>
-        </a>
-        <div class="collapse" id="sidebarSchedules">
-            <ul class="sub-menu">
-                <li class="side-nav-item"><a href="Add_Schedule.html" class="side-nav-link">Add Schedule</a></li>
-                <li class="side-nav-item"><a href="View_Schedule.html" class="side-nav-link">View Schedule</a></li>
-            </ul>
-        </div>
-    </li>
-
-    <!-- Emergency -->
-    <li class="side-nav-item">
-        <a href="Emergency.html" class="side-nav-link">
-            <span class="menu-icon"><i class="ri-alarm-warning-line"></i></span>
-            <span class="menu-text"> Emergency </span>
-        </a>
-    </li>
-</ul>
 
 </body>
 </html>

@@ -556,19 +556,19 @@
                                         <div class="invalid-feedback">Please select a destination station.</div>
                                     </div>
 
-                                    <!-- <div class="mb-3">
+                                    <div class="mb-3">
                                         <label class="form-label" for="distanceKm">Distance (KM)</label>
                                         <input type="number" class="form-control" id="distanceKm"
-                                               placeholder="Distance in KM" required>
+                                               placeholder="Distance in KM" readonly required>
                                         <div class="invalid-feedback">Please enter the distance.</div>
-                                    </div> -->
+                                    </div>
 
-                                    <!-- <div class="mb-3">
+                                    <div class="mb-3">
                                         <label class="form-label" for="estimatedTime">Estimated Time</label>
                                         <input type="text" class="form-control" id="estimatedTime"
-                                               placeholder="Estimated Time (e.g., 2h 30m)" required>
+                                               placeholder="Estimated Time (e.g., 2h 30m)" readonly required>
                                         <div class="invalid-feedback">Please enter estimated time.</div>
-                                    </div> -->
+                                    </div>
 
                                     <div class="mb-3">
                                         <label class="form-label" for="routeStatus">Status</label>
@@ -591,10 +591,14 @@
                                             doc
                                         } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 
+                                        const stationLocations = {};
+
                                         document.addEventListener("DOMContentLoaded", async function () {
                                             const busSelect = document.getElementById("busName");
                                             const sourceSelect = document.getElementById("sourceStation");
                                             const destinationSelect = document.getElementById("destinationStation");
+                                            const distanceInput = document.getElementById("distanceKm");
+                                            const estimatedTimeInput = document.getElementById("estimatedTime");
 
                                             try {
                                                 // Fetch Bus Names
@@ -614,12 +618,15 @@
                                                 stationSnapshot.forEach((docSnap) => {
                                                     const station = docSnap.data();
                                                     if (station.Name) {
+                                                        if (station.Location) {
+                                                            stationLocations[docSnap.id] = station.Location;
+                                                        }
+
                                                         const sourceOption = document.createElement("option");
                                                         sourceOption.value = docSnap.id;
                                                         sourceOption.text = station.Name;
 
                                                         const destOption = sourceOption.cloneNode(true);
-
                                                         sourceSelect.appendChild(sourceOption);
                                                         destinationSelect.appendChild(destOption);
                                                     }
@@ -627,6 +634,51 @@
 
                                             } catch (error) {
                                                 console.error("Error loading dropdown data:", error);
+                                            }
+
+                                            // Auto-calculate distance and time
+                                            sourceSelect.addEventListener("change", updateDistance);
+                                            destinationSelect.addEventListener("change", updateDistance);
+
+                                            function updateDistance() {
+                                                const sourceId = sourceSelect.value;
+                                                const destinationId = destinationSelect.value;
+
+                                                if (stationLocations[sourceId] && stationLocations[destinationId]) {
+                                                    const source = stationLocations[sourceId];
+                                                    const dest = stationLocations[destinationId];
+
+                                                    const distanceKm = calculateDistance(
+                                                        source.latitude,
+                                                        source.longitude,
+                                                        dest.latitude,
+                                                        dest.longitude
+                                                    );
+
+                                                    distanceInput.value = distanceKm.toFixed(2);
+
+                                                    // Estimated time assuming 40 km/h
+                                                    const avgSpeed = 40;
+                                                    const totalMinutes = (distanceKm / avgSpeed) * 60;
+                                                    const hours = Math.floor(totalMinutes / 60);
+                                                    const minutes = Math.round(totalMinutes % 60);
+                                                    estimatedTimeInput.value = `${hours}h ${minutes}m`;
+                                                } else {
+                                                    distanceInput.value = "";
+                                                    estimatedTimeInput.value = "";
+                                                }
+                                            }
+
+                                            function calculateDistance(lat1, lon1, lat2, lon2) {
+                                                const R = 6371;
+                                                const dLat = (lat2 - lat1) * Math.PI / 180;
+                                                const dLon = (lon2 - lon1) * Math.PI / 180;
+                                                const a =
+                                                    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                                                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                                                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                                                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                                                return R * c;
                                             }
 
                                             // Handle Form Submit
@@ -642,21 +694,21 @@
                                                 const busId = busSelect.value;
                                                 const sourceId = sourceSelect.value;
                                                 const destinationId = destinationSelect.value;
-
-                                                // const distanceKm = parseFloat(document.getElementById("distanceKm").value);
-                                                // const estimatedTime = parseFloat(document.getElementById("estimatedTime").value);
                                                 const status = document.getElementById("routeStatus").value;
 
+                                                const distance = parseFloat(distanceInput.value);
+                                                const estimatedTime = estimatedTimeInput.value;
+
                                                 try {
-                                                    // 1. Add to Route Collection
                                                     const routeRef = await addDoc(collection(db, "Route"), {
                                                         busId: doc(db, "Bus_Details", busId),
                                                         Source: doc(db, "Station", sourceId),
                                                         Destination: doc(db, "Station", destinationId),
+                                                        Destination_km: distance,
+                                                        Estimated_time: estimatedTime,
                                                         Status: status
                                                     });
 
-                                                    // 2. Add Source Stop (StopOrder 1)
                                                     await addDoc(collection(db, "Stop"), {
                                                         routeId: routeRef,
                                                         stationId: doc(db, "Station", sourceId),
@@ -664,7 +716,6 @@
                                                         StopOrder: 1
                                                     });
 
-                                                    // 3. Add Destination Stop (StopOrder 2)
                                                     await addDoc(collection(db, "Stop"), {
                                                         routeId: routeRef,
                                                         stationId: doc(db, "Station", destinationId),
@@ -675,6 +726,8 @@
                                                     alert("Route and Stops added successfully!");
                                                     form.reset();
                                                     form.classList.remove("was-validated");
+                                                    distanceInput.value = "";
+                                                    estimatedTimeInput.value = "";
                                                 } catch (error) {
                                                     console.error("Error adding route:", error);
                                                     alert("Failed to add route. Please try again.");
@@ -682,6 +735,7 @@
                                             });
                                         });
                                     </script>
+
 
 
 
